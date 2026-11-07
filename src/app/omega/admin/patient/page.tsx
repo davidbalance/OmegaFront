@@ -180,6 +180,7 @@ const PatientPage: React.FC<PatientPageProps> = async ({ searchParams }) => {
                             <Group gap={rem(4)}>
                                 {medicalOrder?.orderStatus !== 'validated' && !!orderActive && <CreateButton href={`/omega/medical/test/create?orderId=${orderActive}`} />}
                                 {!!orderActive && testValues.length && <MultipleExamDownload tests={testValues} />}
+                                {medicalOrder?.orderStatus !== 'validated' && !!orderActive && <MassiveLoadButton href={`/omega/medical/test/massive-upload?order=${orderActive}`} />}
                                 <ReloadButton />
                                 <RemoveQueryButton
                                     queries={['medicalOrder']}
