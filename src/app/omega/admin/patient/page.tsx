@@ -179,8 +179,8 @@ const PatientPage: React.FC<PatientPageProps> = async ({ searchParams }) => {
                             <Title order={4} component='span'>Resultados medicos</Title>
                             <Group gap={rem(4)}>
                                 {medicalOrder?.orderStatus !== 'validated' && !!orderActive && <CreateButton href={`/omega/medical/test/create?orderId=${orderActive}`} />}
+                                {medicalOrder?.orderStatus !== 'validated' && !!orderActive && testValues.length && <MassiveLoadButton href={`/omega/medical/test/massive-upload?order=${orderActive}&patient=${patientActive}`} />}
                                 {!!orderActive && testValues.length && <MultipleExamDownload tests={testValues} />}
-                                {medicalOrder?.orderStatus !== 'validated' && !!orderActive && <MassiveLoadButton href={`/omega/medical/test/massive-upload?order=${orderActive}`} />}
                                 <ReloadButton />
                                 <RemoveQueryButton
                                     queries={['medicalOrder']}
