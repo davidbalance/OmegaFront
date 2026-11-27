@@ -24,6 +24,7 @@ import PatientList from '@/components/patient-list'
 import TestList from '@/components/test-list'
 import Title from '@/components/_base/mantine/title'
 import MassiveLoadButton from '@/components/_base/massive-load-button'
+import MultipleExamDownload from './_components/multiple-exam-download/multiple-exam-download'
 
 const take: number = 100;
 interface PatientPageProps {
@@ -178,6 +179,7 @@ const PatientPage: React.FC<PatientPageProps> = async ({ searchParams }) => {
                             <Title order={4} component='span'>Resultados medicos</Title>
                             <Group gap={rem(4)}>
                                 {medicalOrder?.orderStatus !== 'validated' && !!orderActive && <CreateButton href={`/omega/medical/test/create?orderId=${orderActive}`} />}
+                                {!!orderActive && testValues.length && <MultipleExamDownload tests={testValues} />}
                                 <ReloadButton />
                                 <RemoveQueryButton
                                     queries={['medicalOrder']}
