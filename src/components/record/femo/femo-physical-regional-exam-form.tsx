@@ -199,12 +199,12 @@ const physicalRegionalExamLabels: Record<RegionalExamType, string> = {
     'physicalExam.region.spine.pain': "Dolor",
     'physicalExam.region.pelvis.genitals': "Genitales",
     'physicalExam.region.pelvis.pelvis': "Pelvis",
-    'physicalExam.region.extremities.lowerLimbs': "Miembros inferioresx",
+    'physicalExam.region.extremities.lowerLimbs': "Miembros inferiores",
     'physicalExam.region.extremities.upperLimbs': "Miembros superiores",
-    'physicalExam.region.extremities.vascular': "Miembros inferiores",
+    'physicalExam.region.extremities.vascular': "Vascular",
     'physicalExam.region.neurological.gait': "Sensibilidad",
     'physicalExam.region.neurological.reflexes': "Reflejos",
-    'physicalExam.region.neurological.sensation': "Sensibilidadx",
+    'physicalExam.region.neurological.sensation': "Sensibilidad",
     'physicalExam.region.neurological.strength': "Fuerza"
 }
 
