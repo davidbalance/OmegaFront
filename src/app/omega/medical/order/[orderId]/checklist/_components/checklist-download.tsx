@@ -19,9 +19,8 @@ const ChecklistDownload: React.FC<ChecklistDownloadProps> = ({
 }) => {
 
     const { loading, trigger } = useFileDownload(`/api/medical/checklist/${orderId}`);
-    const filenameRoot = useMemo(() => `${patientLastname} ${patientName} ${patientDni}`
-    .trim()
-    .replace(/ +/g, "_"), 
+    const filenameRoot = useMemo(() => `${patientLastname} ${patientName}-${patientDni}`
+    .trim(), 
     [patientName, patientLastname, patientDni])
 
     return (
