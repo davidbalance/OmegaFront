@@ -2,61 +2,46 @@
 
 import { useForm, zodResolver } from '@mantine/form';
 import React, { useCallback } from 'react'
-import { Box, rem, Select, Stack, TextInput, Title } from '@mantine/core';
-import AuthorSchema, { adjustInitialValue, AuthorSchemaType, LOGO_NONE, LOGO_OMEGA } from '@/server/record/create-record/base/author.schema';
-
-const logoOption: { value: string, label: string }[] = [
-    { label: 'Ninguno', value: LOGO_NONE },
-    { label: 'Omega', value: LOGO_OMEGA },
-]
+import { z } from 'zod';
+import { Box, rem, Stack, TextInput, Title } from '@mantine/core';
+import ProfessionalDataSchema, { adjustInitialValues } from './schemas/professional-data.schema';
 
 type ProfessionalDataFormProps = {
-    data?: Partial<AuthorSchemaType>,
-    onSubmit?: (value: AuthorSchemaType) => void;
+    data?: Partial<z.infer<typeof ProfessionalDataSchema>>,
+    onSubmit?: (value: z.infer<typeof ProfessionalDataSchema>) => void;
 }
 const ProfessionalDataForm = React.forwardRef<HTMLFormElement, ProfessionalDataFormProps>(({
     data,
     onSubmit
 }, ref) => {
 
-    const { getInputProps, onSubmit: formSubmit } = useForm<AuthorSchemaType>({
-        initialValues: adjustInitialValue(data),
-        validate: zodResolver(AuthorSchema)
+    const form = useForm<z.infer<typeof ProfessionalDataSchema>>({
+        initialValues: adjustInitialValues(data),
+        validate: zodResolver(ProfessionalDataSchema)
     });
 
-    const handleSubmit = useCallback((value: AuthorSchemaType) => {
+    const handleSubmit = useCallback((value: z.infer<typeof ProfessionalDataSchema>) => {
         onSubmit?.(value);
     }, [onSubmit]);
 
     return (
         <>
-            <Title order={3}>Datos del profesional y Logo para la Ficha</Title>
+            <Title order={3}>Datos del profesional</Title>
             <Box
                 mt={rem(16)}
                 ref={ref}
                 component='form'
-                onSubmit={formSubmit(handleSubmit)}
+                onSubmit={form.onSubmit(handleSubmit)}
                 style={{ position: 'relative', width: '100%', height: '100%' }}>
-
                 <Stack gap={rem(16)}>
-                    <Select
-                        data={logoOption}
-                        checkIconPosition="left"
-                        label="¿Logo para la ficha?"
-                        placeholder="eg. Apto"
-                        defaultDropdownOpened={false}
-                        maxDropdownHeight={200}
-                        allowDeselect={false}
-                        {...getInputProps('logo')} />
-
                     <TextInput
                         label="Nombre del profesional"
-                        {...getInputProps('author.fullname')}
+                        {...form.getInputProps('authorFullname')}
                         description="Si el campo se deja vacío, se usarán los datos de su usuario." />
                     <TextInput
                         label="Cédula del profesional"
                         description="Si el campo se deja vacío, se usarán los datos de su usuario."
-                        {...getInputProps('author.dni')} />
+                        {...form.getInputProps('authorDni')} />
                 </Stack>
             </Box>
         </>
